@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: research-team-server
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/research_team?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${MYSQL_USER:research_app}
+    password: ${MYSQL_PASSWORD:}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: non_null
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+app:
+  storage:
+    avatar-dir: ${AVATAR_STORAGE_DIR:../data/avatars}
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    data-key: ${SENSITIVE_DATA_KEY:}
+    access-ttl: PT15M
+    refresh-ttl: P7D
+    cors-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  bootstrap:
+    admin-username: ${ADMIN_USERNAME:admin}
+    admin-password: ${ADMIN_INITIAL_PASSWORD:}
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+logging:
+  level:
+    com.researchteam: INFO

@@ -1,0 +1,4 @@
+package com.researchteam.modules.system;
+import com.researchteam.common.ApiResponse; import com.researchteam.domain.DataScopeEntity; import jakarta.validation.Valid; import org.springframework.security.access.prepost.PreAuthorize; import org.springframework.web.bind.annotation.*; import java.util.List;
+@RestController @RequestMapping("/api/v1/data-scopes") public class DataScopeController {private final SystemService s;public DataScopeController(SystemService s){this.s=s;}@GetMapping @PreAuthorize("hasAuthority('system:data-scope:read')") ApiResponse<List<DataScopeEntity>> list(){return ApiResponse.ok(s.scopes());}@PutMapping("/{id}") @PreAuthorize("hasAuthority('system:data-scope:update')") ApiResponse<DataScopeEntity> update(@PathVariable long id,@Valid @RequestBody SystemDtos.DataScopeUpdate r){return ApiResponse.ok(s.updateScope(id,r));}}
+

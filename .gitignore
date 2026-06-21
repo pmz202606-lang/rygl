@@ -1,0 +1,12 @@
+.env
+.idea/
+.vscode/
+server/target/
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+web/src/**/*.js
+.pnpm-store/
+*.log
+.server-secrets.env
+data/
